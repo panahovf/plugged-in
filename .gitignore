@@ -8,5 +8,10 @@
 .ipynb_checkpoints/
 __pycache__/
 
-# Downloads: rebuilt by the fetch notebooks (data/01 to 03) on every run
-data/store/
+# Downloads: rebuilt by the fetch notebooks (data/01 to 03) on every run. The small files the page is built from are
+# kept, so that a publisher that fails can fall back on its last good figures.
+data/store/*
+!data/store/world.csv
+!data/store/oecd.csv
+!data/store/subsidies.csv
+!data/store/subsidy_budget.json

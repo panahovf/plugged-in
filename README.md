@@ -11,7 +11,9 @@ Published at [panahovf.github.io/plugged-in](https://panahovf.github.io/plugged-
 
 - `series.csv`: every Statistics Canada series the page uses, one row each (id, topic, source, table, vector, name,
   units, frequency, seasonal adjustment).
-- `data/`: the four notebooks, one per step (below). Downloads go to `data/store/`, which is not in the repository.
+- `data/`: the four notebooks, one per step (below). Downloads go to `data/store/`, which is not in the repository,
+  except the small files the page is built from (`world.csv`, `oecd.csv`, `subsidies.csv`, `subsidy_budget.json`): they
+  are kept so that a publisher that fails can fall back on its last good figures.
 - `data/manual/incentives.csv`: provincial and federal purchase rebates, kept by hand: program, dates, largest amount
   for a battery EV and for a plug-in hybrid, whether checked against a source, a note, and the source.
 - `site/`: the page.
@@ -56,6 +58,11 @@ GitHub publishes the page (Settings → Pages → Source: GitHub Actions) with `
   page keeps its last good data.
 - Every Saturday it runs the four steps whatever the check says: this brings in the other countries' monthly figures and
   the federal subsidy claims, which come out on their own days.
+- If an outside publisher fails (another country, Ember or Transport Canada: its site is down, refuses, or sends something
+  that doesn't pass the checks), its figures stay as they were and the page is still updated with everything else. The
+  run then fails at its last step, which names the publisher, so GitHub emails. A country whose latest month is more
+  than eight months old is reported the same way. If Statistics Canada fails, or the page's own checks do, nothing
+  changes.
 - On every push to `main`, it publishes `site/` as it is in the repository.
 - By hand: Actions tab → "Update and publish" → "Run workflow".
 
