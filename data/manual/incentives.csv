@@ -1,0 +1,20 @@
+jurisdiction,program,start,end,max_bev,max_phev,checked,note,source
+federal,iZEV (Incentives for Zero-Emission Vehicles),2019-05-01,2025-01-12,5000,5000,yes,short-range plug-in hybrids $2500; paused when its funding ran out,https://www.canada.ca/en/transport-canada/news/2025/01/pause-of-the-incentives-for-zero-emission-vehicles-program.html
+federal,EVAP (Electric Vehicle Affordability Program),2026-02-16,,5000,2500,yes,vehicles built abroad: price cap $50000,https://tc.canada.ca/en/road-transportation/innovative-technologies/electric-vehicles/electric-vehicle-affordability-program
+on,Electric Vehicle Incentive Program,2010-07-01,2016-02-11,8500,8500,no,,
+on,Electric and Hydrogen Vehicle Incentive Program,2016-02-12,2018-07-11,14000,14000,yes,cancelled 11 July 2018,https://www.cbc.ca/news/canada/toronto/ontario-electric-hydrogen-vehicle-incentive-program-1.4743579
+qc,Roulez vert,2012-01-01,2023-12-31,8000,8000,no,plug-in hybrid amount depends on battery size,https://www.quebec.ca/en/transports/electric-transportation/financial-assistance-electric-vehicle/about-roulez-vert-program
+qc,Roulez vert,2024-01-01,2025-01-31,7000,5000,yes,suspended 1 February to 31 March 2025,https://www.quebec.ca/en/transports/electric-transportation/financial-assistance-electric-vehicle/new-vehicle/amount-financial-assistance
+qc,Roulez vert,2025-04-01,2025-12-31,4000,2000,yes,,https://www.quebec.ca/en/transports/electric-transportation/financial-assistance-electric-vehicle/new-vehicle/amount-financial-assistance
+qc,Roulez vert,2026-01-01,2026-12-31,2000,1000,yes,the program ends on 31 December 2026,https://www.quebec.ca/en/transports/electric-transportation/financial-assistance-electric-vehicle/new-vehicle/amount-financial-assistance
+bc,Clean Energy Vehicles for BC,2011-12-01,2014-03-31,5000,2500,no,,
+bc,Clean Energy Vehicles for BC,2015-04-01,2019-06-21,5000,5000,yes,,https://news.gov.bc.ca/releases/2019EMPR0025-001302
+bc,Clean Energy Vehicles for BC,2019-06-22,2022-08-01,3000,3000,yes,short-range plug-in hybrids $1500,https://news.gov.bc.ca/releases/2019EMPR0025-001302
+bc,Go Electric (income-tested),2022-08-02,2025-05-15,4000,4000,yes,up to $4000 depending on household income; paused 15 May 2025,https://www.cbc.ca/news/canada/british-columbia/b-c-zero-emission-vehicle-rebate-halted-1.7523451
+ns,Electrify Nova Scotia (EV Assist),2021-03-12,2025-04-04,3000,2000,yes,,https://news.novascotia.ca/en/2021/03/12/electric-vehicle-rebate-program-applications-open
+nb,Plug-In NB,2021-07-08,2025-06-30,5000,5000,yes,short-range plug-in hybrids $2500,https://www.gnb.ca/en/news/n-b.2025.03.electric-vehicle-incentive-will-end-july-1.html
+pe,Universal Electric Vehicle Incentive,2021-04-01,2025-06-01,5000,2500,yes,plus $750 for a charger from March 2023,https://www.cbc.ca/news/canada/prince-edward-island/pei-electric-vehicle-rebate-1.6007825
+pe,Electric Vehicle Incentive,2025-06-02,2026-04-14,4000,2000,yes,paused 15 April 2026,https://www.princeedwardisland.ca/en/information/environment-energy-and-climate-action/electric-vehicle-incentive
+nl,Electric Vehicle Rebate,2021-09-01,2023-03-31,2500,,no,first round; how long its funding lasted is not confirmed,https://www.gov.nl.ca/releases/2021/ecc/0901n02-2/
+nl,Electric Vehicle Rebate,2023-04-01,2026-03-15,2500,2500,yes,,https://nlhydro.com/electric-vehicles/rebates/electric-vehicle-rebate/
+mb,Electric Vehicle Rebate Program,2024-07-01,,4000,,yes,covers vehicles bought from 1 August 2023; extended in Budget 2026,https://www.gov.mb.ca/lowercosts/evrebate/index.html

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugged In · EV adoption in Canada, in context | Farhad Panahov</title>
+<meta name="description" content="EV adoption in Canada, in context: how many EVs are sold, where and how much they cost.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://panahovf.github.io/plugged-in/">
+<meta property="og:title" content="Plugged In: EV adoption in Canada, in context">
+<meta property="og:description" content="How many EVs Canadians buy, where, how Canada compares with other countries, and how much they cost, updated with every Statistics Canada release.">
+<meta property="og:image" content="https://panahovf.github.io/plugged-in/og.png?v=1">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://panahovf.github.io/assets/css/style.css?v=5">
+<!-- ?v=: raise it whenever monitor.css / monitor.js change, so browsers fetch the new file instead of a cached copy -->
+<link rel="stylesheet" href="assets/monitor.css?v=2026-12-11a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232148cc'/><text x='50' y='71' text-anchor='middle' font-size='58' font-family='Georgia,serif' fill='%23ffffff'>F</text></svg>">
+</head>
+<body data-page="topic" data-topic="ev" data-root="">
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="dot"></span><span class="first"><a href="/monitor/" class="js-name">Monitor</a></span><a class="last by" href="https://panahovf.github.io/index.html">by Farhad Panahov</a>
+    </div>
+  </div>
+</header>
+
+<section class="pagehead">
+  <div class="wrap">
+    <a class="crumb" href="/monitor/">&larr; All topics</a>
+    <p class="label">Plugged In</p>
+    <h1>EV adoption in Canada,<br> <span class="accent">in context.</span></h1>
+    <p>EVs: how many, where and how much.</p>
+    <p class="updated" id="updated">&nbsp;</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="tiles" id="tiles" aria-label="Where things stand"></div>
+
+  <section class="band-sm">
+    <h2 class="h2">What the latest release changed</h2>
+    <ul class="changes" id="changes"></ul>
+  </section>
+
+  <div class="controls">
+    <nav class="jump" id="jump" aria-label="Sections"></nav>
+    <div class="range" id="range" role="group" aria-label="Time range for line charts"></div>
+  </div>
+
+  <div id="groups"></div>
+
+  <section class="methods">
+    <details>
+      <summary><h2 class="open">How the numbers are made</h2></summary>
+      <div class="mbody">
+        <p><b>The data.</b> Canadian figures are from Statistics Canada, downloaded automatically through its Web Data
+          Service; each chart links to its table. Monthly sales come from New motor vehicle sales (table 20-10-0085),
+          which counts EVs separately from January 2024; quarterly registrations come from New motor vehicle
+          registrations (table 20-10-0025), from 2017.</p>
+        <p><b>EVs.</b> Battery EVs and plug-in hybrids together (Statistics Canada&rsquo;s &ldquo;zero-emission&rdquo;
+          vehicles, which also include the few hydrogen fuel-cell cars). Ordinary hybrids that cannot be plugged in are not
+          counted. The EV sales share is EV sales divided by all new vehicle sales.</p>
+        <p><b>Before 2024.</b> Monthly sales do not split out EVs before January 2024, so the first chart
+          uses each quarter&rsquo;s registrations until then, placed on the quarter&rsquo;s last month. Registrations run
+          a little above sales (over the ten quarters where both exist, the EV sales share averaged 0.93 times the EV
+          share of registrations), so the earlier quarters are scaled by that ratio to join the sales line smoothly. The
+          split between battery EVs and plug-in hybrids is always the quarter&rsquo;s registrations; the latest
+          months use the latest published quarter.</p>
+        <p><b>Three-month average.</b> EV sales over the last three months divided by all sales over the same
+          months. Every point on the first chart is a three-month figure: a quarter before 2024, a rolling three months
+          after, so the first monthly point is March 2024 (January to March).</p>
+        <p><b>Other countries.</b> Each country&rsquo;s EV sales share is its new EVs (battery EVs and plug-in
+          hybrids) divided by all its new cars, over three months, from its own official statistics: the Department for
+          Transport for the United Kingdom (DVLA registrations, updated each quarter, so its latest month is older), the
+          Kraftfahrt-Bundesamt for Germany (from 2021) and the statistics service of the Ministry of Ecological Transition
+          (SDES) for France. The United States, China, South Korea, Mexico and Brazil come for now from Ember&rsquo;s
+          monthly compilation of their publishers&rsquo; figures (CC BY 4.0). Canada&rsquo;s figure covers all new light
+          vehicles, including SUVs and pickups; most other countries count passenger cars only. The panels share a scale
+          that stops at 75%.</p>
+        <p><b>OECD rank.</b> Every OECD country&rsquo;s EV sales share over the 12 months to the latest month of Canadian
+          sales, from Ember&rsquo;s monthly compilation (CC BY 4.0), which covers 36 of the 38 members; Canada&rsquo;s own
+          figure is from Statistics Canada, and Costa Rica is not in the data. Countries without all 12 months are left
+          out. As above, Canada counts all light vehicles and most other countries passenger cars only.</p>
+        <p><b>Provinces.</b> Sales over the latest 12 months, against the 12 months before. British Columbia&rsquo;s
+          figures include the three territories, which Statistics Canada publishes together with it.</p>
+        <p><b>Prices.</b> Average sale value: dollar sales divided by units sold, over three months, for passenger cars
+          and for trucks (SUVs, minivans, pickups, vans and buses); the title and the number at the top compare all EVs with
+          all other vehicles. The bar
+          shows each kind&rsquo;s share of new vehicles sold over the past 12 months, split into EVs (blue) and other fuel types (orange).</p>
+        <p><b>Subsidies by province.</b> The largest purchase subsidy for a new battery EV, the provincial and federal
+          subsidies added together. Each year shows the subsidy in force for the largest part of that year. Leases and used
+          vehicles are left out; British Columbia&rsquo;s subsidy from August 2022 depended on household income, and the grid
+          shows its largest amount. The programs, their dates and the pages they were checked against are under
+          &ldquo;+&rdquo;. The numbers in the cells are the EV sales share that year: sales from 2024, registrations before
+          (scaled as above); Alberta and Newfoundland and Labrador publish no registrations, so their earlier years are
+          blank. 2026 runs to the latest month.</p>
+        <p><b>Federal subsidy claims.</b> Transport Canada publishes every claim made under the Electric Vehicle
+          Affordability Program (for EVs bought or leased from 16 February 2026), one row per vehicle, each month. The share
+          of EV purchases it was used in is the number of claims filed up to the latest month of sales, divided by EV sales
+          from 16 February to that month. Claims are dated when the dealer files them, a little after the sale, so the
+          latest month runs a little low. The budget and what is left of it are from the
+          <a href="https://tc.canada.ca/en/road-transportation/innovative-technologies/electric-vehicles/electric-vehicle-affordability-program">program&rsquo;s page</a>.</p>
+        <p><b>The sentences.</b> Written automatically from the numbers, by fixed rules.</p>
+      </div>
+    </details>
+  </section>
+</div>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="row2">
+      <div>
+        <div class="name">Farhad Panahov</div>
+        <div class="place">Economist &middot; Toronto, Canada</div>
+      </div>
+      <div class="social social--dark">
+        <a href="https://www.linkedin.com/in/panahov/" rel="me noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg> LinkedIn</a>
+        <a href="https://github.com/panahovf" rel="me noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.13-.3-.54-1.53.12-3.18 0 0 1.01-.33 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.56 3.3-1.23 3.3-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5z"/></svg> GitHub</a>
+        <a href="mailto:panahovf93@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v.3l-10 6-10-6zM2 8.1l9.47 5.68a1 1 0 0 0 1.06 0L22 8.1V18.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5z"/></svg> Email</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="fine">&copy; 2026 Farhad Panahov. Views expressed here are my own.</p>
+      <nav><a href="https://panahovf.github.io/index.html">Home</a><a href="https://panahovf.github.io/research.html">Research</a><a href="https://panahovf.github.io/cv.html">CV</a><a href="https://panahovf.github.io/econnobel/">EconNobel</a><a href="https://panahovf.github.io/monitor/">Monitor</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script src="assets/monitor.js?v=2026-12-11a"></script>
+</body>
+</html>

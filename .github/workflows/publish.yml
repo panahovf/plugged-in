@@ -1,0 +1,154 @@
+# Updates the data and publishes the page (the site/ folder) to GitHub Pages: panahovf.github.io/plugged-in/
+#
+# Runs:
+#   - every weekday at 8:35 Toronto time (Statistics Canada publishes at 8:30), then again every hour until mid-afternoon
+#     (GitHub often starts a scheduled run hours late, or not at all): first asks Statistics Canada whether it has data
+#     the page doesn't have yet (tools/check_new_data.py: the newest data point of each series, by vector, and when it was
+#     released). Only if it does: runs the four steps (Statistics Canada, other countries, federal subsidy claims, the
+#     page's data) and, if anything changed, commits site/data/ev.json and site/tile.json and publishes. Otherwise it
+#     stops there. If the check can't get an answer (refused, unreachable), the run fails, so GitHub sends an email
+#     instead of the page quietly falling behind;
+#   - every Saturday: the full update whatever the check says. This is also how the other countries' monthly figures and
+#     the federal subsidy claims, which come out on their own days, reach the page;
+#   - by hand: Actions tab -> "Update and publish" -> "Run workflow" (the full update, and always publishes);
+#   - whenever something is pushed to main: publishes site/ as it is in the repository, without downloading.
+#
+# A run that fails (a download error, or a check in a step that stops it) changes nothing: the page keeps its last good
+# data, and GitHub emails the repository's owner.
+
+name: Update and publish
+
+on:
+  schedule:
+    # GitHub's schedule is in UTC: every hour at :35 from 12:35 to 20:35 UTC, i.e. 7:35 to 15:35 in Toronto in winter and
+    # 8:35 to 16:35 in summer. A run before 8:30 finds nothing released yet; once the page has the day's release, the
+    # later runs stop at the check.
+    - cron: "35 12-20 * * 1-5"
+    - cron: "0 14 * * 6"         # Saturdays at 9:00 or 10:00: the full update, whatever the check says
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write      # to commit the new data
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-and-publish:
+    runs-on: ubuntu-24.04      # (it still offers Python 3.9, which the notebooks' pinned versions need; ubuntu-latest no longer does)
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_again.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Python first: the check below uses the same library as step 1 (requests)
+      - uses: actions/setup-python@v5
+        if: github.event_name != 'push'
+        with:
+          python-version: "3.9"
+          cache: pip
+
+      - name: Install what the notebooks need
+        if: github.event_name != 'push'
+        run: pip install -r requirements.txt
+
+      # weekday runs: does Statistics Canada have data the page doesn't have yet?
+      - name: Is there new data at Statistics Canada?
+        id: new
+        if: github.event_name == 'schedule' && github.event.schedule != '0 14 * * 6'
+        run: python tools/check_new_data.py
+
+      # update on Saturdays, by hand, or on a weekday with new data; a push only publishes
+      - name: Update or not
+        id: go
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then update=false
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.schedule }}" = "0 14 * * 6" ]; then update=true
+          else update="${{ steps.new.outputs.new }}"; fi
+          echo "Update: $update"
+          echo "update=$update" >> "$GITHUB_OUTPUT"
+
+      - name: Download the Statistics Canada series (step 1)
+        if: steps.go.outputs.update == 'true'
+        working-directory: data
+        run: jupyter nbconvert --to notebook --execute 01_fetch_statcan.ipynb --output-dir /tmp/runs --ExecutePreprocessor.timeout=600
+
+      - name: Download the other countries (step 2)
+        if: steps.go.outputs.update == 'true'
+        working-directory: data
+        run: jupyter nbconvert --to notebook --execute 02_fetch_world.ipynb --output-dir /tmp/runs --ExecutePreprocessor.timeout=1200
+
+      - name: Download the federal subsidy claims (step 3)
+        if: steps.go.outputs.update == 'true'
+        working-directory: data
+        run: jupyter nbconvert --to notebook --execute 03_fetch_subsidies.ipynb --output-dir /tmp/runs --ExecutePreprocessor.timeout=600
+
+      - name: Build the page's data (step 4)
+        if: steps.go.outputs.update == 'true'
+        working-directory: data
+        run: jupyter nbconvert --to notebook --execute 04_build_ev.ipynb --output-dir /tmp/runs --ExecutePreprocessor.timeout=600
+
+      # ev.json always gets a new "built_at" time; it counts as changed only if anything else in it changed. A new
+      # release always changes its "data_released", so it is recorded even when no number moved, and the next weekday
+      # check doesn't ask for it again.
+      - name: Did any number change?
+        id: check
+        if: steps.go.outputs.update == 'true'
+        run: |
+          python - <<'EOF'
+          import json, os, subprocess
+          new = json.load(open("site/data/ev.json"))
+          old = json.loads(subprocess.run(["git", "show", "HEAD:site/data/ev.json"], capture_output=True, text=True, check=True).stdout)
+          new.pop("built_at", None); old.pop("built_at", None)
+          changed = new != old
+          print("New data:", new["updated"]["survey"], new["updated"]["month"]) if changed else print("Nothing changed.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"changed={'true' if changed else 'false'}\n")
+          EOF
+
+      - name: Commit the new data
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/ev.json site/tile.json
+          git commit -m "Data: $(python -c 'import json; u = json.load(open("site/data/ev.json"))["updated"]; print(u["survey"], u["month"])')"
+          git pull --rebase
+          git push
+
+      # Publish after a push, a run by hand, or new data; a weekday run with nothing new stops here.
+      - uses: actions/configure-pages@v5
+        id: pages
+        if: github.event_name != 'schedule' || steps.check.outputs.changed == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outcome == 'success'
+        with:
+          path: site
+
+      # GitHub sometimes doesn't list a just-uploaded page for a few seconds, and the deploy then fails with 'No artifacts
+      # named "github-pages" were found' (github.com/actions/deploy-pages/issues/451). So wait a little before deploying,
+      # and if it still fails, wait a minute and try once more. (Re-running a failed run doesn't help: it uploads a
+      # second copy, and the deploy then stops on finding two. Start a new run instead.)
+      - name: Give GitHub a moment to list the upload
+        if: steps.pages.outcome == 'success'
+        run: sleep 15
+
+      - id: deployment
+        if: steps.pages.outcome == 'success'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Deploy failed, wait a minute
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - id: deployment_again
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4

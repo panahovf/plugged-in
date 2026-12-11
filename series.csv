@@ -1,0 +1,53 @@
+id,topic,source,table,vector,name,units,frequency,adjustment
+sales_all_ca,ev,statcan,20-10-0085-01,1617802378,"New motor vehicle sales, all fuel types, Canada",units,monthly,not adjusted
+sales_zev_ca,ev,statcan,20-10-0085-01,1645353618,"New motor vehicle sales, zero-emission, Canada",units,monthly,not adjusted
+sales_all_nl,ev,statcan,20-10-0085-01,1617815580,"New motor vehicle sales, all fuel types, Newfoundland and Labrador",units,monthly,not adjusted
+sales_zev_nl,ev,statcan,20-10-0085-01,1645353617,"New motor vehicle sales, zero-emission, Newfoundland and Labrador",units,monthly,not adjusted
+sales_all_pe,ev,statcan,20-10-0085-01,1617815590,"New motor vehicle sales, all fuel types, Prince Edward Island",units,monthly,not adjusted
+sales_zev_pe,ev,statcan,20-10-0085-01,1645353616,"New motor vehicle sales, zero-emission, Prince Edward Island",units,monthly,not adjusted
+sales_all_ns,ev,statcan,20-10-0085-01,1617815600,"New motor vehicle sales, all fuel types, Nova Scotia",units,monthly,not adjusted
+sales_zev_ns,ev,statcan,20-10-0085-01,1645353615,"New motor vehicle sales, zero-emission, Nova Scotia",units,monthly,not adjusted
+sales_all_nb,ev,statcan,20-10-0085-01,1617815610,"New motor vehicle sales, all fuel types, New Brunswick",units,monthly,not adjusted
+sales_zev_nb,ev,statcan,20-10-0085-01,1645353614,"New motor vehicle sales, zero-emission, New Brunswick",units,monthly,not adjusted
+sales_all_qc,ev,statcan,20-10-0085-01,1617815620,"New motor vehicle sales, all fuel types, Quebec",units,monthly,not adjusted
+sales_zev_qc,ev,statcan,20-10-0085-01,1645353613,"New motor vehicle sales, zero-emission, Quebec",units,monthly,not adjusted
+sales_all_on,ev,statcan,20-10-0085-01,1617815626,"New motor vehicle sales, all fuel types, Ontario",units,monthly,not adjusted
+sales_zev_on,ev,statcan,20-10-0085-01,1645353612,"New motor vehicle sales, zero-emission, Ontario",units,monthly,not adjusted
+sales_all_mb,ev,statcan,20-10-0085-01,1617815632,"New motor vehicle sales, all fuel types, Manitoba",units,monthly,not adjusted
+sales_zev_mb,ev,statcan,20-10-0085-01,1645353611,"New motor vehicle sales, zero-emission, Manitoba",units,monthly,not adjusted
+sales_all_sk,ev,statcan,20-10-0085-01,1617815642,"New motor vehicle sales, all fuel types, Saskatchewan",units,monthly,not adjusted
+sales_zev_sk,ev,statcan,20-10-0085-01,1645353610,"New motor vehicle sales, zero-emission, Saskatchewan",units,monthly,not adjusted
+sales_all_ab,ev,statcan,20-10-0085-01,1617815652,"New motor vehicle sales, all fuel types, Alberta",units,monthly,not adjusted
+sales_zev_ab,ev,statcan,20-10-0085-01,1645353609,"New motor vehicle sales, zero-emission, Alberta",units,monthly,not adjusted
+sales_all_bcterr,ev,statcan,20-10-0085-01,1617815662,"New motor vehicle sales, all fuel types, British Columbia and the Territories",units,monthly,not adjusted
+sales_zev_bcterr,ev,statcan,20-10-0085-01,1645353608,"New motor vehicle sales, zero-emission, British Columbia and the Territories",units,monthly,not adjusted
+sales_dollars_all,ev,statcan,20-10-0085-01,1617802379,"New motor vehicle sales, all fuel types, Canada",dollars,monthly,not adjusted
+sales_dollars_zev,ev,statcan,20-10-0085-01,1645353696,"New motor vehicle sales, zero-emission, Canada",dollars,monthly,not adjusted
+sales_cars_all,ev,statcan,20-10-0085-01,1617802380,"New motor vehicle sales, passenger cars, all fuel types, Canada",units,monthly,not adjusted
+sales_dollars_cars_all,ev,statcan,20-10-0085-01,1617802382,"New motor vehicle sales, passenger cars, all fuel types, Canada",dollars,monthly,not adjusted
+sales_cars_zev,ev,statcan,20-10-0085-01,1645353640,"New motor vehicle sales, passenger cars, zero-emission, Canada",units,monthly,not adjusted
+sales_dollars_cars_zev,ev,statcan,20-10-0085-01,1645353674,"New motor vehicle sales, passenger cars, zero-emission, Canada",dollars,monthly,not adjusted
+sales_trucks_all,ev,statcan,20-10-0085-01,1617802383,"New motor vehicle sales, trucks, all fuel types, Canada",units,monthly,not adjusted
+sales_dollars_trucks_all,ev,statcan,20-10-0085-01,1617802385,"New motor vehicle sales, trucks, all fuel types, Canada",dollars,monthly,not adjusted
+sales_trucks_zev,ev,statcan,20-10-0085-01,1645353629,"New motor vehicle sales, trucks, zero-emission, Canada",units,monthly,not adjusted
+sales_dollars_trucks_zev,ev,statcan,20-10-0085-01,1645353685,"New motor vehicle sales, trucks, zero-emission, Canada",dollars,monthly,not adjusted
+reg_all,ev,statcan,20-10-0025-01,1671330686,"New vehicle registrations, all fuel types, Canada",vehicles,quarterly,not adjusted
+reg_zev,ev,statcan,20-10-0025-01,1277479871,"New vehicle registrations, all zero-emission, Canada",vehicles,quarterly,not adjusted
+reg_bev,ev,statcan,20-10-0025-01,1277485216,"New vehicle registrations, battery electric, Canada",vehicles,quarterly,not adjusted
+reg_phev,ev,statcan,20-10-0025-01,1277490561,"New vehicle registrations, plug-in hybrid electric, Canada",vehicles,quarterly,not adjusted
+reg_all_pe,ev,statcan,20-10-0025-01,1671248472,"New vehicle registrations, all fuel types, Prince Edward Island",vehicles,quarterly,not adjusted
+reg_zev_pe,ev,statcan,20-10-0025-01,1277480251,"New vehicle registrations, zero-emission, Prince Edward Island",vehicles,quarterly,not adjusted
+reg_all_ns,ev,statcan,20-10-0025-01,1671296091,"New vehicle registrations, all fuel types, Nova Scotia",vehicles,quarterly,not adjusted
+reg_zev_ns,ev,statcan,20-10-0025-01,1277480367,"New vehicle registrations, zero-emission, Nova Scotia",vehicles,quarterly,not adjusted
+reg_all_nb,ev,statcan,20-10-0025-01,1671314332,"New vehicle registrations, all fuel types, New Brunswick",vehicles,quarterly,not adjusted
+reg_zev_nb,ev,statcan,20-10-0025-01,1277480470,"New vehicle registrations, zero-emission, New Brunswick",vehicles,quarterly,not adjusted
+reg_all_qc,ev,statcan,20-10-0025-01,1671325876,"New vehicle registrations, all fuel types, Quebec",vehicles,quarterly,not adjusted
+reg_zev_qc,ev,statcan,20-10-0025-01,1277480752,"New vehicle registrations, zero-emission, Quebec",vehicles,quarterly,not adjusted
+reg_all_on,ev,statcan,20-10-0025-01,1671380007,"New vehicle registrations, all fuel types, Ontario",vehicles,quarterly,not adjusted
+reg_zev_on,ev,statcan,20-10-0025-01,1277482069,"New vehicle registrations, zero-emission, Ontario",vehicles,quarterly,not adjusted
+reg_all_mb,ev,statcan,20-10-0025-01,1671405611,"New vehicle registrations, all fuel types, Manitoba",vehicles,quarterly,not adjusted
+reg_zev_mb,ev,statcan,20-10-0025-01,1277482691,"New vehicle registrations, zero-emission, Manitoba",vehicles,quarterly,not adjusted
+reg_all_sk,ev,statcan,20-10-0025-01,1671217577,"New vehicle registrations, all fuel types, Saskatchewan",vehicles,quarterly,not adjusted
+reg_zev_sk,ev,statcan,20-10-0025-01,1277482928,"New vehicle registrations, zero-emission, Saskatchewan",vehicles,quarterly,not adjusted
+reg_all_bc,ev,statcan,20-10-0025-01,1671275408,"New vehicle registrations, all fuel types, British Columbia",vehicles,quarterly,not adjusted
+reg_zev_bc,ev,statcan,20-10-0025-01,1277484335,"New vehicle registrations, zero-emission, British Columbia",vehicles,quarterly,not adjusted

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The preview picture shown when the page's link is shared (site/og.png): the page's title and the EV sales share since
+     2017, battery EVs and plug-in hybrids, as in the page's first chart. It shows no latest number, so it doesn't go out of
+     date when new data come in. Data: site/data/ev.json. Rendered at 1200 x 630, twice as sharp (2400 x 1260), by
+     headless Chrome; the command is in the README. -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #fbfaf8; }
+  body { position: relative; font-family: "IBM Plex Sans", sans-serif; color: #14171c; }
+  .top { position: absolute; left: 56px; right: 56px; top: 34px; display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 27px; }
+  .brand .dot { width: 14px; height: 14px; border-radius: 50%; background: #2148cc; }
+  .brand b { font-weight: 600; }
+  .brand span.by { color: #6a727d; }
+  .note { font-size: 21px; color: #6a727d; letter-spacing: .02em; }
+  h1 { position: absolute; left: 56px; top: 96px; margin: 0; font: 700 62px/1.04 "Source Serif 4", serif; letter-spacing: -.03em; }
+  h1 span { color: #2148cc; }
+  .key { position: absolute; right: 64px; top: 216px; display: flex; gap: 22px; font-size: 19px; color: #6a727d; }
+  .key i { display: inline-block; width: 15px; height: 15px; border-radius: 3px; margin-right: 8px; vertical-align: -2px; }
+  svg { position: absolute; left: 0; top: 214px; }
+</style>
+</head>
+<body>
+  <div class="top"><div class="brand"><span class="dot"></span><b>Plugged In</b><span class="by">by Farhad Panahov</span></div><div class="note">Electric vehicles</div></div>
+  <h1>EV adoption in Canada, <span>in context.</span></h1>
+  <div class="key"><span><i style="background:#9b86d6"></i>Battery EV</span><span><i style="background:#e0a43a"></i>Plug-in hybrid EV</span></div>
+  <svg id="chart" width="1200" height="416"></svg>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+const BLUE = "#2148cc", LAVENDER = "#9b86d6", GOLD = "#e0a43a", MUTED = "#6a727d", LINE = "#e7e3dc";
+const month = (s) => new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, 1));
+
+// the EV sales share since 2017, from the page's first chart: battery EVs, plug-in hybrids, all EVs
+fetch("../site/data/ev.json").then((r) => r.json()).then((d) => {
+  const series = d.sections[0].charts.find((c) => c.id === "ev_share").series;
+  const get = (name) => series.find((s) => s.name === name).data;
+  const bev = get("Battery EV"), phev = get("Plug-in hybrid EV"), all = get("All EVs");
+  const rows = all.map(([m, v], i) => ({ date: month(m), all: v, bev: bev[i][1] }));
+  const svg = d3.select("#chart"), W = +svg.attr("width"), H = +svg.attr("height");
+  const m = { l: 112, r: 64, t: 46, b: 44 };
+  const x = d3.scaleUtc(d3.extent(rows, (r) => r.date), [m.l, W - m.r]);
+  const top = Math.ceil(d3.max(rows, (r) => r.all) / 5) * 5;
+  const y = d3.scaleLinear([0, top], [H - m.b, m.t]);
+  for (const t of d3.range(0, top + 1, 5)) {
+    svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).attr("stroke", LINE).attr("stroke-width", 1.5);
+    svg.append("text").attr("x", m.l - 14).attr("y", y(t)).attr("dy", "0.35em").attr("text-anchor", "end")
+      .attr("font-size", 19).attr("fill", MUTED).text(t + "%");
+  }
+  const first = rows[0].date.getUTCFullYear(), last = rows[rows.length - 1].date.getUTCFullYear();
+  for (let yr = first + 1; yr <= last; yr += 2) {
+    svg.append("text").attr("x", x(new Date(Date.UTC(yr, 0, 1)))).attr("y", H - 12).attr("text-anchor", "middle")
+      .attr("font-size", 19).attr("fill", MUTED).text(yr);
+  }
+  svg.append("text").attr("x", m.l - 54).attr("y", 16).attr("text-anchor", "start")
+    .attr("font-size", 19).attr("fill", MUTED).text("EV share of new vehicle sales since 2017");
+  svg.append("path").attr("d", d3.area((r) => x(r.date), y(0), (r) => y(r.bev))(rows)).attr("fill", LAVENDER);
+  svg.append("path").attr("d", d3.area((r) => x(r.date), (r) => y(r.bev), (r) => y(r.all))(rows)).attr("fill", GOLD);
+  svg.append("path").attr("d", d3.line((r) => x(r.date), (r) => y(r.all))(rows))
+    .attr("fill", "none").attr("stroke", BLUE).attr("stroke-width", 3.2).attr("stroke-linejoin", "round");
+  const end = rows[rows.length - 1];
+  svg.append("circle").attr("cx", x(end.date)).attr("cy", y(end.all)).attr("r", 6).attr("fill", BLUE);
+});
+</script>
+</body>
+</html>
