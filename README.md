@@ -12,10 +12,12 @@ Published at [panahovf.github.io/plugged-in](https://panahovf.github.io/plugged-
 - `series.csv`: every Statistics Canada series the page uses, one row each (id, topic, source, table, vector, name,
   units, frequency, seasonal adjustment).
 - `data/`: the four notebooks, one per step (below). Downloads go to `data/store/`, which is not in the repository,
-  except the small files the page is built from (`world.csv`, `oecd.csv`, `subsidies.csv`, `subsidy_budget.json`): they
+  except the small files the page is built from (`world.csv`, `oecd.csv`, `subsidies.csv`): they
   are kept so that a publisher that fails can fall back on its last good figures.
 - `data/manual/incentives.csv`: provincial and federal purchase rebates, kept by hand: program, dates, largest amount
   for a battery EV and for a plug-in hybrid, whether checked against a source, a note, and the source.
+- `data/manual/subsidy_budget.csv`: the federal subsidy program's budget, kept by hand from its page (it changes
+  rarely), with the date it was checked.
 - `site/`: the page.
   - `index.html`: the page; `assets/monitor.js` draws it from the data file and `assets/monitor.css` styles it.
   - `data/ev.json`: everything the page shows, its sentences included. Written by step 4; don't edit it by hand.
@@ -39,7 +41,7 @@ jupyter nbconvert --to notebook --execute 04_build_ev.ipynb --output-dir /tmp/ru
 |---|---|---|
 | `01_fetch_statcan` | Downloads the full history of every series in `series.csv` from Statistics Canada's Web Data Service (no key needed, a few seconds) | `data/store/statcan.csv` |
 | `02_fetch_world` | Downloads Ember's monthly EV sales data, which gathers each country's own figures, and keeps new car registrations, all and EVs, by month, for the eight countries on the page and for every OECD country (Canada's rank) | `data/store/world/` (the file as downloaded), `data/store/world.csv`, `data/store/oecd.csv` |
-| `03_fetch_subsidies` | Downloads every federal EV subsidy claim (Electric Vehicle Affordability Program) from the Open Government Portal and counts them by month; reads the program's budget from its page | `data/store/subsidies/` (the file as downloaded), `data/store/subsidies.csv`, `data/store/subsidy_budget.json` |
+| `03_fetch_subsidies` | Downloads every federal EV subsidy claim (Electric Vehicle Affordability Program) from the Open Government Portal and counts them by month | `data/store/subsidies/` (the file as downloaded), `data/store/subsidies.csv` |
 | `04_build_ev` | Works out everything the page shows: the four numbers at the top, what the latest release changed, six charts in four sections, each with a reading written from the numbers by fixed rules. Checks first, and stops if the data look wrong | `site/data/ev.json`, `site/tile.json` |
 
 To look at the page, serve `site/` (e.g. `python3 -m http.server` from `site/`) and open it in a browser. Its links back

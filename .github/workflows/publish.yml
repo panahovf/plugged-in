@@ -126,7 +126,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/ev.json site/tile.json data/store/world.csv data/store/oecd.csv data/store/subsidies.csv data/store/subsidy_budget.json
+          git add site/data/ev.json site/tile.json data/store/world.csv data/store/oecd.csv data/store/subsidies.csv
           git commit -m "Data: $(python -c 'import json; u = json.load(open("site/data/ev.json"))["updated"]; print(u["survey"], u["month"])')"
           git pull --rebase
           git push
@@ -171,7 +171,7 @@ jobs:
           if [ "${{ steps.world.outcome }}" = "failure" ]; then
             echo "Step 2 (other countries) stopped: every country kept its last good figures."; bad=1; fi
           if [ "${{ steps.subsidies.outcome }}" = "failure" ]; then
-            echo "Step 3 (federal subsidy claims) stopped: the claims and budget kept their last good figures."; bad=1; fi
+            echo "Step 3 (federal subsidy claims) stopped: the claims kept their last good figures."; bad=1; fi
           if [ -s data/store/problems_world.txt ]; then
             echo "Other countries:"; cat data/store/problems_world.txt; bad=1; fi
           [ $bad = 0 ] && echo "Every publisher answered."
