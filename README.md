@@ -38,7 +38,7 @@ jupyter nbconvert --to notebook --execute 04_build_ev.ipynb --output-dir /tmp/ru
 | Notebook | What it does | Writes |
 |---|---|---|
 | `01_fetch_statcan` | Downloads the full history of every series in `series.csv` from Statistics Canada's Web Data Service (no key needed, a few seconds) | `data/store/statcan.csv` |
-| `02_fetch_world` | Downloads new car registrations, all and EVs, by month: the UK from the Department for Transport (table VEH1153), Germany from the Kraftfahrt-Bundesamt (FZ10), France from the SDES; the United States, China, South Korea, Mexico and Brazil for now from Ember's compilation; every OECD country from Ember, for Canada's rank | `data/store/world/` (the files as downloaded), `data/store/world.csv`, `data/store/oecd.csv` |
+| `02_fetch_world` | Downloads Ember's monthly EV sales data, which gathers each country's own figures, and keeps new car registrations, all and EVs, by month, for the eight countries on the page and for every OECD country (Canada's rank) | `data/store/world/` (the file as downloaded), `data/store/world.csv`, `data/store/oecd.csv` |
 | `03_fetch_subsidies` | Downloads every federal EV subsidy claim (Electric Vehicle Affordability Program) from the Open Government Portal and counts them by month; reads the program's budget from its page | `data/store/subsidies/` (the file as downloaded), `data/store/subsidies.csv`, `data/store/subsidy_budget.json` |
 | `04_build_ev` | Works out everything the page shows: the four numbers at the top, what the latest release changed, six charts in four sections, each with a reading written from the numbers by fixed rules. Checks first, and stops if the data look wrong | `site/data/ev.json`, `site/tile.json` |
 
@@ -58,10 +58,10 @@ GitHub publishes the page (Settings → Pages → Source: GitHub Actions) with `
   page keeps its last good data.
 - Every Saturday it runs the four steps whatever the check says: this brings in the other countries' monthly figures and
   the federal subsidy claims, which come out on their own days.
-- If an outside publisher fails (another country, Ember or Transport Canada: its site is down, refuses, or sends something
+- If an outside publisher fails (Ember or Transport Canada: its site is down, refuses, or sends something
   that doesn't pass the checks), its figures stay as they were and the page is still updated with everything else. The
   run then fails at its last step, which names the publisher, so GitHub emails. A country whose latest month is more
-  than eight months old is reported the same way. If Statistics Canada fails, or the page's own checks do, nothing
+  than five months old is reported the same way. If Statistics Canada fails, or the page's own checks do, nothing
   changes.
 - On every push to `main`, it publishes `site/` as it is in the repository.
 - By hand: Actions tab → "Update and publish" → "Run workflow".
@@ -79,12 +79,12 @@ GitHub publishes the page (Settings → Pages → Source: GitHub Actions) with `
 
 - New motor vehicle sales (table 20-10-0085): monthly, about seven weeks after the month.
 - New motor vehicle registrations (table 20-10-0025): quarterly, about ten weeks after the quarter.
-- Germany (KBA) and France (SDES): early in the following month. United Kingdom (DfT): each quarter.
+- Other countries (Ember): monthly, as each country's publisher releases its figures, two to six weeks after the month.
 - Federal subsidy claims (Transport Canada): monthly, early in the following month.
 
 ## Sources and licences
 
 Statistics Canada data are used under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence).
-United Kingdom: Department for Transport, Open Government Licence. Germany: Kraftfahrt-Bundesamt. France: SDES, Licence
-Ouverte. United States, China, South Korea, Mexico and Brazil (for now), and the OECD rank: [Ember, Monthly EV Sales Data](https://ember-energy.org/data/monthly-ev-sales-data), CC BY 4.0.
+Other countries and the OECD rank: [Ember, Monthly EV Sales Data](https://ember-energy.org/data/monthly-ev-sales-data),
+CC BY 4.0, from each country's publisher.
 Federal subsidy claims: Transport Canada, [Statistics on the Electric Vehicle Affordability Program](https://open.canada.ca/data/en/dataset/23344072-7118-4715-84a9-daf630ec76c8), Open Government Licence – Canada.
