@@ -920,7 +920,7 @@ async function topicPage(root, topic) {
   const data = await (await fetch(`${root}data/${topic}.json`, { cache: "no-cache" })).json();
 
   const u = document.getElementById("updated");
-  u.replaceChildren(document.createTextNode("Latest: "), el("b", null, `${data.updated.survey}, ${data.updated.month}`),
+  u.replaceChildren(document.createTextNode("Latest: "), el("b", null, data.updated.month),            // (the month only; the front-page tile names the survey)
     document.createTextNode(`, released ${data.updated.released}.`));
 
   const tiles = document.getElementById("tiles");
