@@ -1,0 +1,116 @@
+country,month,price,unit,source,cad_per_litre
+Canada,2025-01,156.7,cents a litre,Statistics Canada,1.567
+Canada,2025-02,157.7,cents a litre,Statistics Canada,1.577
+Canada,2025-03,154.8,cents a litre,Statistics Canada,1.548
+Canada,2025-04,139.2,cents a litre,Statistics Canada,1.392
+Canada,2025-05,141.7,cents a litre,Statistics Canada,1.417
+Canada,2025-06,140.7,cents a litre,Statistics Canada,1.407
+Canada,2025-07,139.6,cents a litre,Statistics Canada,1.396
+Canada,2025-08,141.6,cents a litre,Statistics Canada,1.416
+Canada,2025-09,144.2,cents a litre,Statistics Canada,1.442
+Canada,2025-10,137.2,cents a litre,Statistics Canada,1.372
+Canada,2025-11,139.6,cents a litre,Statistics Canada,1.396
+Canada,2025-12,129.6,cents a litre,Statistics Canada,1.296
+Canada,2026-01,130.4,cents a litre,Statistics Canada,1.304
+Canada,2026-02,134.9,cents a litre,Statistics Canada,1.349
+Canada,2026-03,164.2,cents a litre,Statistics Canada,1.642
+Canada,2026-04,178.8,cents a litre,Statistics Canada,1.788
+Canada,2026-05,188.7,cents a litre,Statistics Canada,1.887
+Canada,2026-06,169.4,cents a litre,Statistics Canada,1.694
+Canada,2026-07,175.5,cents a litre,Statistics Canada,1.755
+Canada,2026-08,173.8,cents a litre,Statistics Canada,1.738
+Canada,2026-09,184.3,cents a litre,Statistics Canada,1.843
+Canada,2026-10,179.6,cents a litre,Statistics Canada,1.796
+Canada,2026-11,155.0,cents a litre,Statistics Canada,1.55
+France,2025-01,1.802,euros a litre,"European Commission, Weekly Oil Bulletin",2.686
+France,2025-02,1.799,euros a litre,"European Commission, Weekly Oil Bulletin",2.679
+France,2025-03,1.749,euros a litre,"European Commission, Weekly Oil Bulletin",2.715
+France,2025-04,1.716,euros a litre,"European Commission, Weekly Oil Bulletin",2.693
+France,2025-05,1.7,euros a litre,"European Commission, Weekly Oil Bulletin",2.659
+France,2025-06,1.718,euros a litre,"European Commission, Weekly Oil Bulletin",2.707
+France,2025-07,1.7,euros a litre,"European Commission, Weekly Oil Bulletin",2.716
+France,2025-08,1.703,euros a litre,"European Commission, Weekly Oil Bulletin",2.738
+France,2025-09,1.712,euros a litre,"European Commission, Weekly Oil Bulletin",2.779
+France,2025-10,1.703,euros a litre,"European Commission, Weekly Oil Bulletin",2.773
+France,2025-11,1.727,euros a litre,"European Commission, Weekly Oil Bulletin",2.807
+France,2025-12,1.69,euros a litre,"European Commission, Weekly Oil Bulletin",2.732
+France,2026-01,1.71,euros a litre,"European Commission, Weekly Oil Bulletin",2.765
+France,2026-02,1.728,euros a litre,"European Commission, Weekly Oil Bulletin",2.789
+France,2026-03,1.896,euros a litre,"European Commission, Weekly Oil Bulletin",3.007
+France,2026-04,2.027,euros a litre,"European Commission, Weekly Oil Bulletin",3.261
+France,2026-05,2.081,euros a litre,"European Commission, Weekly Oil Bulletin",3.336
+France,2026-06,1.991,euros a litre,"European Commission, Weekly Oil Bulletin",3.217
+France,2026-07,1.988,euros a litre,"European Commission, Weekly Oil Bulletin",3.204
+France,2026-08,2.051,euros a litre,"European Commission, Weekly Oil Bulletin",3.306
+France,2026-09,2.18,euros a litre,"European Commission, Weekly Oil Bulletin",3.504
+France,2026-10,2.208,euros a litre,"European Commission, Weekly Oil Bulletin",3.496
+France,2026-11,2.051,euros a litre,"European Commission, Weekly Oil Bulletin",3.22
+Germany,2025-01,1.787,euros a litre,"European Commission, Weekly Oil Bulletin",2.663
+Germany,2025-02,1.802,euros a litre,"European Commission, Weekly Oil Bulletin",2.683
+Germany,2025-03,1.753,euros a litre,"European Commission, Weekly Oil Bulletin",2.722
+Germany,2025-04,1.741,euros a litre,"European Commission, Weekly Oil Bulletin",2.732
+Germany,2025-05,1.727,euros a litre,"European Commission, Weekly Oil Bulletin",2.7
+Germany,2025-06,1.735,euros a litre,"European Commission, Weekly Oil Bulletin",2.734
+Germany,2025-07,1.725,euros a litre,"European Commission, Weekly Oil Bulletin",2.755
+Germany,2025-08,1.712,euros a litre,"European Commission, Weekly Oil Bulletin",2.752
+Germany,2025-09,1.712,euros a litre,"European Commission, Weekly Oil Bulletin",2.78
+Germany,2025-10,1.717,euros a litre,"European Commission, Weekly Oil Bulletin",2.797
+Germany,2025-11,1.734,euros a litre,"European Commission, Weekly Oil Bulletin",2.818
+Germany,2025-12,1.707,euros a litre,"European Commission, Weekly Oil Bulletin",2.759
+Germany,2026-01,1.789,euros a litre,"European Commission, Weekly Oil Bulletin",2.893
+Germany,2026-02,1.809,euros a litre,"European Commission, Weekly Oil Bulletin",2.92
+Germany,2026-03,2.062,euros a litre,"European Commission, Weekly Oil Bulletin",3.27
+Germany,2026-04,2.158,euros a litre,"European Commission, Weekly Oil Bulletin",3.473
+Germany,2026-05,2.037,euros a litre,"European Commission, Weekly Oil Bulletin",3.265
+Germany,2026-06,1.916,euros a litre,"European Commission, Weekly Oil Bulletin",3.098
+Germany,2026-07,2.136,euros a litre,"European Commission, Weekly Oil Bulletin",3.442
+Germany,2026-08,2.209,euros a litre,"European Commission, Weekly Oil Bulletin",3.561
+Germany,2026-09,2.345,euros a litre,"European Commission, Weekly Oil Bulletin",3.77
+Germany,2026-10,2.189,euros a litre,"European Commission, Weekly Oil Bulletin",3.466
+Germany,2026-11,2.023,euros a litre,"European Commission, Weekly Oil Bulletin",3.176
+Italy,2025-01,1.805,euros a litre,"European Commission, Weekly Oil Bulletin",2.69
+Italy,2025-02,1.824,euros a litre,"European Commission, Weekly Oil Bulletin",2.716
+Italy,2025-03,1.786,euros a litre,"European Commission, Weekly Oil Bulletin",2.773
+Italy,2025-04,1.73,euros a litre,"European Commission, Weekly Oil Bulletin",2.716
+Italy,2025-05,1.696,euros a litre,"European Commission, Weekly Oil Bulletin",2.652
+Italy,2025-06,1.712,euros a litre,"European Commission, Weekly Oil Bulletin",2.698
+Italy,2025-07,1.728,euros a litre,"European Commission, Weekly Oil Bulletin",2.76
+Italy,2025-08,1.705,euros a litre,"European Commission, Weekly Oil Bulletin",2.741
+Italy,2025-09,1.708,euros a litre,"European Commission, Weekly Oil Bulletin",2.773
+Italy,2025-10,1.695,euros a litre,"European Commission, Weekly Oil Bulletin",2.761
+Italy,2025-11,1.713,euros a litre,"European Commission, Weekly Oil Bulletin",2.783
+Italy,2025-12,1.704,euros a litre,"European Commission, Weekly Oil Bulletin",2.755
+Italy,2026-01,1.636,euros a litre,"European Commission, Weekly Oil Bulletin",2.645
+Italy,2026-02,1.647,euros a litre,"European Commission, Weekly Oil Bulletin",2.658
+Italy,2026-03,1.749,euros a litre,"European Commission, Weekly Oil Bulletin",2.774
+Italy,2026-04,1.76,euros a litre,"European Commission, Weekly Oil Bulletin",2.832
+Italy,2026-05,1.906,euros a litre,"European Commission, Weekly Oil Bulletin",3.055
+Italy,2026-06,1.886,euros a litre,"European Commission, Weekly Oil Bulletin",3.049
+Italy,2026-07,1.886,euros a litre,"European Commission, Weekly Oil Bulletin",3.04
+Italy,2026-08,1.999,euros a litre,"European Commission, Weekly Oil Bulletin",3.221
+Italy,2026-09,2.104,euros a litre,"European Commission, Weekly Oil Bulletin",3.382
+Italy,2026-10,2.029,euros a litre,"European Commission, Weekly Oil Bulletin",3.212
+Italy,2026-11,1.967,euros a litre,"European Commission, Weekly Oil Bulletin",3.088
+United States,2025-01,3.076,US dollars a gallon,U.S. Energy Information Administration,1.169
+United States,2025-02,3.121,US dollars a gallon,U.S. Energy Information Administration,1.179
+United States,2025-03,3.096,US dollars a gallon,U.S. Energy Information Administration,1.175
+United States,2025-04,3.171,US dollars a gallon,U.S. Energy Information Administration,1.172
+United States,2025-05,3.15,US dollars a gallon,U.S. Energy Information Administration,1.153
+United States,2025-06,3.15,US dollars a gallon,U.S. Energy Information Administration,1.138
+United States,2025-07,3.125,US dollars a gallon,U.S. Energy Information Administration,1.13
+United States,2025-08,3.132,US dollars a gallon,U.S. Energy Information Administration,1.142
+United States,2025-09,3.166,US dollars a gallon,U.S. Energy Information Administration,1.157
+United States,2025-10,3.06,US dollars a gallon,U.S. Energy Information Administration,1.131
+United States,2025-11,3.05,US dollars a gallon,U.S. Energy Information Administration,1.132
+United States,2025-12,2.894,US dollars a gallon,U.S. Energy Information Administration,1.055
+United States,2026-01,2.808,US dollars a gallon,U.S. Energy Information Administration,1.022
+United States,2026-02,2.907,US dollars a gallon,U.S. Energy Information Administration,1.049
+United States,2026-03,3.638,US dollars a gallon,U.S. Energy Information Administration,1.318
+United States,2026-04,4.102,US dollars a gallon,U.S. Energy Information Administration,1.49
+United States,2026-05,4.479,US dollars a gallon,U.S. Energy Information Administration,1.624
+United States,2026-06,4.05,US dollars a gallon,U.S. Energy Information Administration,1.502
+United States,2026-07,3.932,US dollars a gallon,U.S. Energy Information Administration,1.465
+United States,2026-08,4.058,US dollars a gallon,U.S. Energy Information Administration,1.49
+United States,2026-09,4.355,US dollars a gallon,U.S. Energy Information Administration,1.606
+United States,2026-10,4.31,US dollars a gallon,U.S. Energy Information Administration,1.609
+United States,2026-11,3.82,US dollars a gallon,U.S. Energy Information Administration,1.433

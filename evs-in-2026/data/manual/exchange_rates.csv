@@ -1,0 +1,4 @@
+currency,cad_per_unit,period,source,link,read_on
+USD,1.3935,2026-01-02 to 2026-12-21,"Bank of Canada, average of the daily rates",https://www.bankofcanada.ca/valet/observations/FXUSDCAD/csv?start_date=2026-01-01,2026-12-22
+EUR,1.5992,2026-01-02 to 2026-12-21,"Bank of Canada, average of the daily rates",https://www.bankofcanada.ca/valet/observations/FXEURCAD/csv?start_date=2026-01-01,2026-12-22
+CNY,0.2053,2026-01-02 to 2026-12-21,"Bank of Canada, average of the daily rates",https://www.bankofcanada.ca/valet/observations/FXCNYCAD/csv?start_date=2026-01-01,2026-12-22

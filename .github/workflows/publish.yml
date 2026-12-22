@@ -12,6 +12,7 @@
 #     the federal subsidy claims, which come out on their own days, reach the page;
 #   - by hand: Actions tab -> "Update and publish" -> "Run workflow" (the full update, and always publishes);
 #   - whenever something is pushed to main: publishes site/ as it is in the repository, without downloading.
+# Every time it publishes, the year-end article (evs-in-2026/site/) goes out with the page.
 #
 # If Statistics Canada's download or the page's own checks fail, the run stops and changes nothing: the page keeps its last
 # good data, and GitHub emails the repository's owner. If an outside publisher (another country, Ember, Transport Canada)
@@ -135,6 +136,14 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
         if: github.event_name != 'schedule' || steps.check.outputs.changed == 'true'
+
+      # The year-end article is a page of its own, in evs-in-2026/. It goes out with the main page, at
+      # /plugged-in/evs-in-2026/, exactly as it is in the repository: the updates above never change it.
+      - name: Add the year-end article to the site
+        if: steps.pages.outcome == 'success'
+        run: |
+          mkdir site/evs-in-2026
+          cp -R evs-in-2026/site/. site/evs-in-2026/
 
       - uses: actions/upload-pages-artifact@v3
         if: steps.pages.outcome == 'success'

@@ -1,0 +1,79 @@
+/* Styles for this article only. The website's shared stylesheet (fonts, colours, header, footer) is loaded before this one. */
+
+/* ---------- top bar: sits on the cover, in white ---------- */
+.topbar { position: absolute; left: 0; right: 0; top: 0; z-index: 2; background: transparent; }
+.topbar .brand .first a { color: #fff; }
+.topbar .brand .by { color: #aab1bd; }
+.brand a:hover { text-decoration: none; }
+.brand .by:hover { color: #fff; }
+
+/* ---------- cover: every country's line behind the title ---------- */
+.cover { position: relative; height: min(76vh, 640px); min-height: 420px; background: #10141b; color: #fff; overflow: hidden; }
+.cover .art { position: absolute; inset: 0; }
+.cover .art svg { width: 100%; height: 100%; display: block; }
+.cover .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,15,21,.92) 0%, rgba(12,15,21,.7) 45%, rgba(12,15,21,.15) 100%); }
+.cover .text { position: absolute; left: 0; right: 0; bottom: 28%; }
+/* the small negative left margins line up the letters themselves: each size of type starts a little inside its box.
+   On wide screens the second line is sized to end where the title ends */
+.cover h1 { font: 700 clamp(2.6rem, 7vw, 5.2rem)/1 var(--display); letter-spacing: -.03em; margin: 0 0 6px -.029em; color: #fff; }
+.cover h1 span { color: #8ea6ff; }
+.cover .dek { font: 600 clamp(1.2rem, 2.24vw, 1.66rem)/1.35 var(--sans); color: #fff; margin: 0 0 44px -.067em; }
+.cover .by { font-size: .86rem; color: #9aa1ab; margin: 0 0 0 -.095em; }
+
+/* ---------- opening ---------- */
+.opening { padding: 40px 0 10px; }
+.lede { font: 400 1.35rem/1.5 var(--display); color: var(--ink); margin: 0 0 26px; max-width: none; text-wrap: pretty; }
+
+/* ---------- a trend: the text on the left, the chart on the right ---------- */
+.item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 44px; align-items: start;
+        padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 10px; }
+.item:first-of-type { border-top: 0; }
+.item .no { font: 600 .8rem var(--sans); color: var(--accent); letter-spacing: .12em; }
+.item h2 { font: 700 1.55rem/1.22 var(--display); letter-spacing: -.015em; margin: 8px 0 14px; }
+.item .txt p { color: var(--ink-soft); font-size: .98rem; line-height: 1.65; margin: 0 0 12px; }
+.item .txt b { color: var(--ink); font-weight: 600; }
+
+/* the first trend: its heading runs across the page, above both the text and the chart */
+.item.lead { grid-template-areas: "head head" "txt fig"; grid-template-rows: auto 1fr; row-gap: 48px; }
+.item.lead .head { grid-area: head; text-align: center; }
+.item.lead .txt { grid-area: txt; }
+.item.lead .fig { grid-area: fig; }
+.item.lead h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin: 6px 0 0; }
+
+/* ---------- charts ---------- */
+.fig { margin: 0; min-width: 0; }
+.fig .sub { font-size: .84rem; color: var(--muted); margin: 0 0 12px; }
+.fig .foot { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); font-size: .76rem; color: var(--faint); line-height: 1.5; }
+.plot { position: relative; margin-bottom: 14px; }
+svg.ch { width: 100%; height: auto; display: block; overflow: visible; }
+svg.ch text { font: 12px var(--sans); fill: var(--muted); }
+svg.ch text.lab { font-weight: 600; }
+svg.ch text.pt { font-weight: 600; fill: var(--ink-soft); }
+
+/* ---------- "How the numbers are made", folded at the bottom ---------- */
+.methods { padding: 46px 0 70px; }
+.methods details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.methods summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 16px 0; }
+.methods summary::-webkit-details-marker { display: none; }
+.methods summary h2 { margin: 0; font: 400 .8rem/1.4 var(--sans); letter-spacing: 0; color: var(--muted); white-space: nowrap; }
+.methods summary h2::after { content: " +"; font-size: 1.05rem; }
+.methods details[open] summary h2::after { content: " \2013"; }
+.methods summary:hover h2 { color: var(--ink); }
+.methods .mbody { padding: 2px 0 12px; }
+.methods .mbody p { max-width: none; margin: 0 0 16px; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+.methods .mbody ul { margin: -6px 0 16px; padding-left: 20px; }
+.methods .mbody li { max-width: none; margin: 0 0 6px; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+.methods .mbody b { color: var(--ink); font-weight: 600; }
+.methods .refs-title { margin: 30px 0 14px; padding-top: 22px; border-top: 1px solid var(--line); font: 600 1rem/1.4 var(--sans); color: var(--ink); }
+.methods .refs { columns: 2; column-gap: 44px; }
+.methods .refs section { break-inside: avoid; margin: 0 0 18px; padding: 0; }
+.methods .refs h4 { margin: 0 0 6px; font: 600 .86rem/1.5 var(--sans); color: var(--ink); }
+.methods .refs ul { margin: 0; padding-left: 18px; }
+.methods .refs li { margin: 0 0 4px; font-size: .86rem; line-height: 1.5; }
+
+/* ---------- narrow screens: heading, text and chart one under the other ---------- */
+@media (max-width: 900px) {
+  .item { grid-template-columns: 1fr; gap: 18px; padding: 40px 0; }
+  .item.lead { grid-template-areas: "head" "txt" "fig"; }
+  .methods .refs { columns: 1; }
+}

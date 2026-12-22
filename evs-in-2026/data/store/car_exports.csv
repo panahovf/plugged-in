@@ -1,0 +1,134 @@
+year,country,cars,ev,battery,plug_in_hybrid,low_speed_out,golf_snow_out,source
+2025,China,6778569,2960899,1853785,1107114,362712,1297199,own count
+2025,Japan,5121214,380586,178056,202530,4056,2728,own count
+2025,Germany,4177336,1496090,1022546,473544,0,2279,own count
+2025,Mexico,2931614,214678,214223,455,0,45545,cars: partners' imports; EVs: own count
+2025,United States,2647748,247414,109354,138060,0,63920,own count
+2025,South Korea,2283278,338100,273426,64674,0,349,own count
+2025,Spain,1485754,259057,93964,165093,0,7434,cars: partners' imports; EVs: own count
+2025,Czechia,1461628,290491,228186,62305,0,1670,own count
+2025,Canada,1385078,28533,20038,8495,0,21046,own count
+2025,Belgium,1309923,132760,132044,716,0,0,own count
+2025,France,1288616,179716,158791,20925,0,4638,cars: partners' imports; EVs: own count
+2025,India,1239037,18149,18146,3,0,387,own count
+2025,Slovakia,1181737,231350,120640,110710,0,720,own count
+2025,United Kingdom,1116506,89953,49597,40356,0,3005,cars: partners' imports; EVs: own count
+2025,Morocco,790287,0,0,0,77706,3,own count
+2025,Türkiye,705869,44112,8447,35665,0,2594,own count
+2025,Romania,522170,38479,37515,964,0,2283,own count
+2025,Hungary,479930,91621,50525,41096,0,220,own count
+2025,Poland,445139,63412,44535,18877,0,5509,own count
+2025,Brazil,416402,22,10,12,0,0,own count
+2025,Italy,355652,65268,49077,16191,0,1354,own count
+2025,Sweden,347270,113833,14688,99145,0,2660,own count
+2025,Thailand,310758,16640,14989,1651,0,1842,own count
+2025,Indonesia,292576,373,369,4,0,30,own count
+2025,South Africa,274323,37826,24,37802,0,128,own count
+2025,Portugal,265931,1021,846,175,0,1,own count
+2025,Netherlands,261114,37480,27569,9911,0,10988,own count
+2025,Austria,199877,48761,33654,15107,0,304,own count
+2025,Switzerland,155107,1811,1594,217,0,63,own count
+2025,Slovenia,147891,2515,1142,1373,0,5611,own count
+2025,Denmark,143365,20142,7075,13067,0,0,own count
+2025,Georgia,111003,2015,1463,552,0,262,own count
+2025,Kuwait,63163,30,24,6,0,15,own count
+2025,Argentina,58797,0,0,0,0,0,own count
+2025,Saudi Arabia,57538,149,149,0,0,69,own count
+2025,Lithuania,54217,1322,1005,317,0,27,own count
+2025,Serbia,53556,14101,14029,72,0,156,own count
+2025,Luxembourg,35863,6714,4996,1718,0,26,own count
+2025,Estonia,32936,3048,1551,1497,0,60,own count
+2025,Colombia,26406,15,14,1,0,0,own count
+2025,Uganda,22222,4,4,0,0,0,own count
+2025,Bulgaria,21124,336,98,238,0,175,own count
+2025,Malaysia,19735,5458,2312,3146,0,2201,own count
+2025,Croatia,19606,782,664,118,0,95,own count
+2025,Latvia,18655,1753,621,1132,0,36,own count
+2025,"China, Hong Kong SAR",11268,1232,1001,231,0,281,own count
+2025,Oman,9717,193,152,41,0,4,own count
+2025,Norway,8213,4020,3652,368,0,166,own count
+2025,Ireland,6819,740,720,20,0,12,own count
+2025,New Zealand,6480,303,241,62,0,41,own count
+2025,Egypt,2376,9,9,0,0,1,own count
+2025,Azerbaijan,1951,169,66,103,0,0,own count
+2025,Kyrgyzstan,1513,87,81,6,0,1,own count
+2025,Kazakhstan,1127,136,85,51,0,94,own count
+2025,Andorra,787,144,16,128,0,4,own count
+2025,Israel,664,38,26,12,0,62,own count
+2025,Panama,559,0,0,0,0,6,own count
+2025,Kenya,517,2,1,1,0,5,own count
+2025,United Rep. of Tanzania,432,1,1,0,0,0,own count
+2025,Faroe Isds,326,1,1,0,0,0,own count
+2025,Montenegro,325,0,0,0,0,2,own count
+2025,Ecuador,266,5,3,2,0,2,own count
+2025,Armenia,248,12,3,9,0,1,own count
+2025,Senegal,216,0,0,0,0,0,own count
+2025,Togo,209,0,0,0,0,0,own count
+2025,Bahamas,206,49,45,4,0,113,own count
+2025,Uzbekistan,186,19,17,2,0,3,own count
+2025,Barbados,146,9,8,1,0,1,own count
+2025,Rep. of Moldova,144,12,10,2,0,0,own count
+2025,Rwanda,140,2,2,0,0,0,own count
+2025,Ghana,138,0,0,0,0,0,own count
+2025,North Macedonia,123,1,1,0,0,0,own count
+2025,Côte d'Ivoire,116,0,0,0,0,0,own count
+2025,Iceland,109,69,68,1,0,2,own count
+2025,Malta,106,5,1,4,0,0,own count
+2025,El Salvador,104,2,0,2,0,1,own count
+2025,Bosnia Herzegovina,101,7,2,5,0,5,own count
+2025,"China, Macao SAR",96,83,83,0,0,0,own count
+2025,Namibia,86,25,25,0,0,0,own count
+2025,Malawi,78,0,0,0,0,3,own count
+2025,Suriname,77,0,0,0,0,0,own count
+2025,Dem. Rep. of the Congo,56,0,0,0,0,0,own count
+2025,Zimbabwe,56,0,0,0,0,0,own count
+2025,Peru,52,0,0,0,0,27,own count
+2025,Zambia,51,2,0,2,0,1,own count
+2025,Fiji,49,1,1,0,0,1,own count
+2025,Burkina Faso,45,0,0,0,0,1,own count
+2025,Brunei Darussalam,43,0,0,0,0,0,own count
+2025,Mauritius,41,8,6,2,0,2,own count
+2025,Trinidad and Tobago,40,12,12,0,0,0,own count
+2025,Costa Rica,38,15,15,0,0,3,own count
+2025,Sri Lanka,37,23,22,1,0,1,own count
+2025,Angola,35,0,0,0,0,0,own count
+2025,Uruguay,33,15,15,0,0,0,own count
+2025,Liberia,29,4,4,0,0,1,own count
+2025,Cambodia,24,9,0,9,0,32,own count
+2025,Madagascar,24,0,0,0,0,0,own count
+2025,Burundi,22,0,0,0,0,0,own count
+2025,Paraguay,18,9,9,0,0,0,own count
+2025,Bolivia (Plurinational State of),14,0,0,0,0,0,own count
+2025,Mozambique,14,0,0,0,0,0,own count
+2025,Nicaragua,13,0,0,0,0,0,own count
+2025,Jamaica,10,2,2,0,0,0,own count
+2025,Niger,8,0,0,0,0,0,own count
+2025,Belize,7,0,0,0,0,0,own count
+2025,Seychelles,4,0,0,0,0,0,own count
+2025,South Sudan,4,0,0,0,0,0,own count
+2025,Guyana,3,2,2,0,0,0,own count
+2025,Comoros,2,0,0,0,0,0,own count
+2025,Mauritania,2,0,0,0,0,0,own count
+2025,Nigeria,2,0,0,0,0,0,own count
+2025,Australia,0,1989,1962,27,0,189,own count
+2025,Chile,0,86,81,5,0,393,own count
+2025,Cyprus,0,4,4,0,0,0,own count
+2025,Dominican Rep.,0,11,10,1,0,1,own count
+2025,Finland,0,11735,1045,10690,0,12902,own count
+2025,Greece,0,325,236,89,0,408,own count
+2025,Guatemala,0,1,0,1,0,7,own count
+2025,Pakistan,0,17,16,1,0,0,own count
+2025,Philippines,0,0,0,0,0,0,own count
+2025,Sao Tome and Principe,0,0,0,0,0,0,own count
+2025,Singapore,0,874,339,535,0,2185,own count
+2025,Samoa,0,0,0,0,0,0,own count
+2024,China,5210728,1680908,1368709,312199,282208,1136048,own count
+2024,Japan,5091875,401991,203903,198088,1989,2439,own count
+2023,Japan,5255211,433942,224433,209509,894,3413,own count
+2023,China,4188050,1439163,1300849,138314,244982,954630,own count
+2019,Japan,5385954,112279,14185,98094,208,5476,own count
+2019,Germany,4514634,198645,99902,98743,1,18204,own count
+2019,Mexico,2764363,19706,701,19005,0,70240,partners' imports
+2019,United States,2598351,296699,198770,97929,0,92454,own count
+2019,South Korea,1884116,93360,71220,22140,0,113,own count
+2019,China,700570,32700,20299,12401,220027,603610,own count

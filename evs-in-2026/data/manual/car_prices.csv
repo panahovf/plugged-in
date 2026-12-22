@@ -1,0 +1,3 @@
+country,period,currency,ev_price,gas_price,sales_tax_in_price,source,link,read_on,note
+China,2026-01 to 2026-11,CNY,166000,177000,0.0,"China Passenger Car Association, November 2026 market report",https://longbridge.com/en/news/309365715,2026-12-22,"average retail prices; EVs include plug-in hybrids; the report does not say whether tax is included, so none is removed"
+Germany,2026-07,EUR,34665,32302,0.19,"CAR Institute, reported by t-online",https://www.t-online.de/mobilitaet/aktuelles/id_101372230/elektroauto-foerderung-die-praemie-wird-zur-preisfalle.html,2026-12-22,"average of the 25 best-selling models of each kind, after discounts and before subsidies; battery cars only; the 19% sales tax is taken to be included (worked out, not stated by the source)"

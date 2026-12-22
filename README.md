@@ -23,6 +23,10 @@ Published at [panahovf.github.io/plugged-in](https://panahovf.github.io/plugged-
   - `data/ev.json`: everything the page shows, its sentences included. Written by step 4; don't edit it by hand.
   - `tile.json`: the few numbers the EV tile on the Monitor front page shows. Written by step 4.
   - `og.png`: the preview picture shown when the link is shared (made from `tools/og.html`, see below).
+  - `assets/ev-2026.jpg`: the picture behind the link to the year-end article (the lines from the article's cover, drawn by
+    `evs-in-2026/tools/og.html`, without the text).
+- `evs-in-2026/`: "EVs in 2026: 6 trends that defined the year", a year-end article with its own data, notebooks and README.
+  Published at [panahovf.github.io/plugged-in/evs-in-2026](https://panahovf.github.io/plugged-in/evs-in-2026/). It is not updated.
 - `tools/check_new_data.py`: asks Statistics Canada whether it has data the page doesn't have yet (below).
 - `.github/workflows/publish.yml`: updates the data when there is new data and publishes the page (below).
 
@@ -66,6 +70,7 @@ GitHub publishes the page (Settings → Pages → Source: GitHub Actions) with `
   than five months old is reported the same way. If Statistics Canada fails, or the page's own checks do, nothing
   changes.
 - On every push to `main`, it publishes `site/` as it is in the repository.
+- Whenever it publishes, it adds the year-end article, `evs-in-2026/site/`, at `/plugged-in/evs-in-2026/`.
 - By hand: Actions tab → "Update and publish" → "Run workflow".
 
 ## Preview picture
